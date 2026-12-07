@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d18">
+<title>Happy Birthday, Amrin Azmi ♡</title>
+
+<style>
+:root{
+--deep:#762b49;
+--pink:#e9a2b4;
+--paper:#fffaf5;
+--ink:#382431;
+--gold:#f4d58a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;padding:14px;
+background:radial-gradient(circle at top,#f9dce4,#e9b9c8 55%,#d79aaf);
+font-family:Georgia,serif;color:var(--ink)
+}
+button{
+border:0;border-radius:999px;padding:12px 22px;
+background:var(--deep);color:white;font-size:15px;
+cursor:pointer;box-shadow:0 5px 14px #5d1e3930;
+transition:.2s
+}
+button:hover{transform:translateY(-2px)}
+button:disabled{opacity:.5;cursor:default}
+.shell{
+width:min(100%,850px);min-height:calc(100vh - 28px);
+margin:auto;background:var(--paper);
+border:8px double #d98ba3;border-radius:24px;
+overflow:hidden;box-shadow:0 15px 45px #6d304033
+}
+.page{
+display:none;position:relative;min-height:calc(100vh - 60px);
+padding:65px clamp(18px,5vw,55px) 55px;
+text-align:center;align-items:center;justify-content:center;
+flex-direction:column;gap:15px;overflow:hidden
+}
+.page.active{display:flex;animation:appear .55s ease}
+@keyframes appear{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:none}
+}
+h1{font-size:clamp(34px,7vw,62px);color:var(--deep);margin:8px 0;font-weight:normal}
+h2{font-size:clamp(20px,4vw,31px);margin:8px 0;color:var(--deep)}
+p{font-size:clamp(15px,2.7vw,18px);line-height:1.7;max-width:650px}
+.heart-deco{position:absolute;color:#d85f79;pointer-events:none;line-height:1}
+.left-hearts{left:2%;bottom:7%;font-size:clamp(25px,6vw,65px);transform:rotate(-15deg)}
+.right-hearts{right:3%;top:3%;font-size:clamp(22px,5vw,48px);writing-mode:vertical-rl}
+.gift{font-size:clamp(90px,17vw,155px);line-height:1.2;margin:5px}
+.script{font-family:"Brush Script MT","Segoe Script",cursive;color:var(--deep)}
+.sub{letter-spacing:.04em;text-transform:uppercase;font-size:clamp(15px,3vw,23px)}
+.memory-card{
+background:var(--paper);padding:10px 10px 20px;
+width:min(100%,390px);box-shadow:0 8px 18px #7e354333;
+transform:rotate(-2deg);margin:14px auto
+}
+.memory-card img{
+width:100%;height:300px;object-fit:cover;
+display:block;background:#efd8d9
+}
+.memory-card figcaption{
+font-family:"Segoe Script",cursive;margin-top:12px;font-size:17px
+}
+.note{
+width:min(100%,570px);background:#fffaf1;
+padding:25px clamp(18px,4vw,38px);
+text-align:left;line-height:1.8;
+box-shadow:0 9px 20px #6d30402c;
+transform:rotate(-1deg);border:1px solid #efd8c7
+}
+.photo-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;width:min(100%,570px);margin:18px auto
+}
+.polaroid{
+background:white;padding:7px 7px 15px;
+box-shadow:0 4px 12px #71374b33;transform:rotate(-2deg)
+}
+.polaroid:nth-child(even){transform:rotate(3deg)}
+.polaroid img{
+width:100%;height:clamp(130px,28vw,230px);
+object-fit:cover;display:block
+}
+.polaroid small{
+display:block;font-family:"Segoe Script",cursive;
+font-size:12px;margin-top:8px
+}
+.rating{
+display:grid;grid-template-columns:repeat(5,55px);
+gap:10px;justify-content:center;margin:20px auto
+}
+.rating button{width:55px;height:48px;padding:0}
+.rating button.selected{background:#9f2448;outline:3px solid #fff}
+#ratingResult,#yesResult{color:var(--deep);font-weight:bold;min-height:32px}
+
+.eyes-page{
+background:linear-gradient(#0009,#000b),url("photos/eyes.jpg") center/cover;
+color:white
+}
+.eyes-page h1,.eyes-page h2,.eyes-page p{
+color:white;text-shadow:0 2px 8px #000
+}
+.birthday-page{background:#050507;color:white}
+.birthday-page h1,.birthday-page h2,.birthday-page p{color:white}
+.birthday-page h1{
+font-family:Arial,sans-serif;font-weight:900;
+letter-spacing:.08em;text-transform:uppercase;
+text-shadow:0 0 18px #f7d56a66
+}
+.birthday-page .hero-photo{
+width:min(75vw,340px);aspect-ratio:3/4;
+object-fit:cover;border:2px solid #f2d58a;
+border-radius:10px;box-shadow:0 0 28px #e8c36a55
+}
+.gold{color:#f5d66f}
+.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* CAKE PAGE */
+.cake-page{
+background:linear-gradient(145deg,#fff8f1,#f8dce4);
+}
+.cake-stage{
+width:min(100%,350px);
+height:270px;
+position:relative;
+display:flex;
+align-items:flex-end;
+justify-content:center;
+margin:5px auto 15px;
+}
+.cake-plate{
+position:absolute;
+bottom:12px;
+width:310px;
+height:22px;
+border-radius:50%;
+background:linear-gradient(#fff,#d9a5b5);
+box-shadow:0 7px 12px #753b5030;
+}
+.cake{
+position:absolute;
+bottom:30px;
+width:240px;
+height:130px;
+transition:transform .9s ease;
+}
+.cake-top{
+position:absolute;
+top:0;
+width:240px;
+height:42px;
+border-radius:50%;
+background:#ffd6df;
+border:3px solid #e8a1b3;
+z-index:2;
+}
+.cake-body{
+position:absolute;
+top:20px;
+width:240px;
+height:105px;
+border-radius:10px 10px 25px 25px;
+background:linear-gradient(90deg,#d96e92,#f5a7bd 50%,#d96e92);
+border-bottom:8px solid #b95176;
+}
+.cake-cream{
+position:absolute;
+top:30px;
+left:0;
+width:100%;
+height:22px;
+background:#fff3ed;
+border-radius:50%;
+z-index:3;
+}
+.cake-decoration{
+position:absolute;
+top:65px;
+width:100%;
+text-align:center;
+font-size:23px;
+z-index:4;
+}
+.candle{
+position:absolute;
+top:-54px;
+left:50%;
+transform:translateX(-50%);
+width:11px;
+height:58px;
+border-radius:4px;
+background:repeating-linear-gradient(
+135deg,#fff 0 5px,#e98aa9 5px 10px
+);
+z-index:5;
+}
+.flame{
+position:absolute;
+top:-24px;
+left:50%;
+transform:translateX(-50%);
+width:17px;
+height:25px;
+background:radial-gradient(ellipse at 50% 65%,#fff5a5 0 25%,#ffae34 50%,#ff6b36 75%);
+border-radius:50% 50% 45% 45%;
+filter:drop-shadow(0 0 9px #ffb02e);
+animation:flicker .4s infinite alternate;
+}
+@keyframes flicker{
+from{transform:translateX(-50%) scale(1)}
+to{transform:translateX(-50%) scale(.8,1.1)}
+}
+.flame.off{display:none}
+.cake-cut{
+transform:translateX(16px) rotate(5deg);
+}
+.cake-cut::after{
+content:"";
+position:absolute;
+top:10px;
+left:50%;
+width:3px;
+height:105px;
+background:#fff4ee;
+z-index:7;
+}
+#cakeMessage{
+min-height:30px;
+font-weight:bold;
+color:var(--deep);
+}
+.cake-buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
+}
+.cake-buttons button{
+min-width:150px;
+}
+#cakeNext{display:none}
+
+/* Music player */
+#musicPanel{
+position:fixed;right:12px;bottom:12px;z-index:20;
+width:min(310px,calc(100vw - 24px));
+background:#fffaf5;border:1px solid #d98ba3;
+border-radius:18px;padding:12px;
+box-shadow:0 8px 25px #35162635;color:var(--ink)
+}
+.music-title{font-size:13px;font-weight:bold;margin-bottom:8px}
+.music-controls{display:flex;gap:7px;align-items:center}
+.music-controls select{
+min-width:0;flex:1;padding:9px;border:1px solid #d9a5b5;
+border-radius:10px;background:white;color:var(--ink)
+}
+.music-controls button{padding:9px 13px;font-size:13px}
+#musicStatus{font-size:11px;opacity:.7;margin:7px 2px 0}
+
+@media(max-width:560px){
+body{padding:0}
+.shell{min-height:100vh;border-width:5px;border-radius:0}
+.page{min-height:100vh;padding:65px 16px 115px}
+.photo-grid{grid-template-columns:repeat(2,1fr)}
+.note{font-size:15px}
+.memory-card img{height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<span class="heart-deco right-hearts">♥ ♥ ♥</span>
+<h1>Hey Beautiful! ♡</h1>
+<div class="sub">I made something special for you...</div>
+<div class="gift">🎁</div>
+<button onclick="go(2)">Click to open ♡</button>
+</section>
+
+<!-- PAGE 2: EYES -->
+<section class="page eyes-page" id="p2">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<h1>Those Eyes... ✨</h1>
+<h2>Whenever I look into your eyes, I just can't look away.</h2>
+<p>Some things are simply impossible to stop admiring. ♡</p>
+<button onclick="go(3)">Next ♡</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<span class="heart-deco right-hearts">♥ ♥ ♥</span>
+<h1>YOU KNOW WHAT I LOVE THE MOST?</h1>
+<button onclick="revealLove()">Click to know ♡</button>
+<p id="loveReveal" hidden class="script" style="font-size:30px">
+Your smile, your kindness, and the way you make ordinary moments special. ❤️
+</p>
+<button onclick="go(4)">Next</button>
+</section>
+
+<!-- PAGE 4: BLUE DRESS -->
+<section class="page" id="p4">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<span class="heart-deco right-hearts">♥ ♥ ♥</span>
+<h1>I Like Your Smile 😊</h1>
+<figure class="memory-card">
+<img src="file:///storage/emulated/0/Android/data/com.teejay.trebedit/files/TrebEdit user files/Sample project - Acme/css/picture/IMG_6310 (1).JPG" alt="Blue dress photo">
+<figcaption>Keep smiling, beautiful ♡</figcaption>
+</figure>
+<button onclick="go(5)">Next</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<h1>WAIT...</h1>
+<h2>ISN'T TODAY SOMEONE VERY SPECIAL'S BIRTHDAY? 🎂</h2>
+<button onclick="go(6)">Who? 👀</button>
+</section>
+
+<!-- PAGE 6: BLACK AND GOLD -->
+<section class="page birthday-page" id="p6">
+<p class="gold" style="letter-spacing:.35em">A DAY MADE FOR YOU</p>
+<h1>Happy Birthday</h1>
+<img class="hero-photo" src="file:///storage/emulated/0/Android/data/com.teejay.trebedit/files/TrebEdit user files/Sample project - Acme/css/picture/IMG_5959 (2).JPG" alt="Yellow dress photo">
+<h2 class="gold">AMRIN AZMI</h2>
+<p>Keep shining. Keep smiling. Stay wonderful. ✨</p>
+<button style="background:#d5ad52;color:#17100a" onclick="go(7)">
+See More →
+</button>
+</section>
+
+<!-- PAGE 7: BIRTHDAY GIRL PHOTOS -->
+<section class="page" id="p7">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<span class="heart-deco right-hearts">♥ ♥ ♥</span>
+
+<h1 class="script">The Girl of the Day 👑</h1>
+<p>Today, the spotlight belongs to you! ✨</p>
+
+<figure class="memory-card">
+<img src="file:///storage/emulated/0/Android/data/com.teejay.trebedit/files/TrebEdit user files/Sample project - Acme/css/picture/IMG_5959 (2).JPG" alt="Saree photo">
+<figcaption>Simply Beautiful ♡</figcaption>
+</figure>
+
+<div class="photo-grid">
+<div class="polaroid">
+<img src="photos/yellow-reading.jpg" alt="Yellow dress photo">
+<small>Beautiful You ♡</small>
+</div>
+<div class="polaroid">
+<img src="file:///storage/emulated/0/Android/data/com.teejay.trebedit/files/TrebEdit user files/Sample project - Acme/css/picture/IMG_4428.JPEG" alt="Blue dress photo">
+<small>Keep Shining ✨</small>
+</div>
+</div>
+
+<button onclick="go(8)">Next →</button>
+</section>
+
+<!-- PAGE 8: CAKE CELEBRATION -->
+<section class="page cake-page" id="p8">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<span class="heart-deco right-hearts">♥ ♥ ♥</span>
+
+<h1>Make a Wish, Amrin! 🎀</h1>
+<h2>It's time to celebrate! 🎂</h2>
+<p>First, blow out your candles and make a wish. ❤️</p>
+
+<div class="cake-stage">
+<div class="cake-plate"></div>
+
+<div class="cake" id="cake">
+<div class="cake-top"></div>
+<div class="cake-body"></div>
+<div class="cake-cream"></div>
+<div class="cake-decoration">♡ ♡ ♡</div>
+
+<div class="candle">
+<div class="flame" id="flame"></div>
+</div>
+</div>
+</div>
+
+<div class="cake-buttons">
+<button id="blowBtn" onclick="blowCandles()">
+Blow the Candles 🕯️
+</button>
+
+<button id="cutBtn" onclick="cutCake()" disabled>
+Cut the Cake 🎂
+</button>
+</div>
+
+<p id="cakeMessage">Make a wish! ✨</p>
+
+<button id="cakeNext" onclick="go(9)">
+Next Page → ❤️
+</button>
+</section>
+
+<!-- PAGE 9: TREAT -->
+<section class="page" id="p9">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<span class="heart-deco right-hearts">♥ ♥ ♥</span>
+<h1>One Little Question... 🥺</h1>
+<h2>Can I get a birthday treat from you? 🎂❤️</h2>
+<div class="btnrow">
+<button onclick="yesTreat()">YES 💗</button>
+<button id="noTreat" onpointerenter="moveTreatNo()" ontouchstart="moveTreatNo()">NO 🙈</button>
+</div>
+<p id="yesResult"></p>
+<button onclick="go(10)">Next Page →</button>
+</section>
+
+<!-- PAGE 10: RATING -->
+<section class="page" id="p10">
+<span class="heart-deco left-hearts">♥<br>♥ ♥</span>
+<span class="heart-deco right-hearts">♥ ♥ ♥</span>
+<h1>One Last Thing! ✨</h1>
+<h2>How much would you rate this birthday surprise?</h2>
+<p>Out of 10 ⭐</p>
+
+<div class="rating">
+<button onclick="rate(1)">1</button>
+<button onclick="rate(2)">2</button>
+<button onclick="rate(3)">3</button>
+<button onclick="rate(4)">4</button>
+<button onclick="rate(5)">5</button>
+<button onclick="rate(6)">6</button>
+<button onclick="rate(7)">7</button>
+<button onclick="rate(8)">8</button>
+<button onclick="rate(9)">9</button>
+<button onclick="rate(10)">10</button>
+</div>
+
+<h2 id="ratingResult"></h2>
+<p>Thank you for being part of my special memories. ❤️</p>
+<h1>Stay Happy Always 🌹</h1>
+<button onclick="go(1)">Read Again ♡</button>
+</section>
+
+</main>
+
+<!-- MUSIC PLAYER -->
+<div id="musicPanel">
+<div class="music-title">♫ Choose your favourite song</div>
+
+<div class="music-controls">
+<select id="songChoice" aria-label="Choose a song" onchange="changeSong()">
+<option value="file:///storage/emulated/0/Android/data/com.teejay.trebedit/files/TrebEdit user files/Sample project - Acme/css/picture/BbY WOW.mp3">bby Wow ❤️</option>
+<option value="file:///storage/emulated/0/Android/data/com.teejay.trebedit/files/TrebEdit user files/Sample project - Acme/css/picture/Dilruba Dilnasheen.mp3">Dilruba Dilnashi 💗</option>
+<option value="file:///storage/emulated/0/Android/data/com.teejay.trebedit/files/TrebEdit user files/Sample project - Acme/css/picture/Zamana.mp3">Zamana ✨</option>
+</select>
+
+<button id="musicBtn" onclick="toggleMusic()">▶ Play</button>
+</div>
+
+<div id="musicStatus">Choose a song and press Play.</div>
+<audio id="music" preload="none"></audio>
+</div>
+
+<script>
+function go(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function moveTreatNo(){
+const b=document.getElementById('noTreat');
+b.style.transform=`translate(${Math.random()*150-75}px,${Math.random()*70-35}px)`;
+}
+
+function revealLove(){
+document.getElementById('loveReveal').hidden=false;
+}
+
+function yesTreat(){
+document.getElementById('yesResult').textContent=
+"Yay! I'll be waiting for my treat! 🎉❤️";
+}
+
+function rate(n){
+document.querySelectorAll('.rating button').forEach((b,i)=>{
+b.classList.toggle('selected',i+1===n);
+});
+document.getElementById('ratingResult').textContent=
+`Your rating: ${n}/10 ⭐`;
+}
+
+/* CAKE INTERACTIONS */
+let candlesOff=false;
+let cakeCut=false;
+
+function blowCandles(){
+if(candlesOff)return;
+
+document.getElementById('flame').classList.add('off');
+candlesOff=true;
+
+document.getElementById('cakeMessage').textContent=
+"Wish made! Your birthday wish is on its way! ✨❤️";
+
+document.getElementById('blowBtn').textContent=
+"Candles Blown! ❤️";
+
+document.getElementById('blowBtn').disabled=true;
+document.getElementById('cutBtn').disabled=false;
+}
+
+function cutCake(){
+if(!candlesOff || cakeCut)return;
+
+document.getElementById('cake').classList.add('cake-cut');
+cakeCut=true;
+
+document.getElementById('cakeMessage').textContent=
+"Yay! The cake is cut! Happy Birthday, Amrin! 🎂❤️";
+
+document.getElementById('cutBtn').textContent=
+"Cake Cut! 🎉";
+
+document.getElementById('cutBtn').disabled=true;
+document.getElementById('cakeNext').style.display='inline-block';
+}
+
+/* MUSIC PLAYER */
+const music=document.getElementById('music');
+const musicBtn=document.getElementById('musicBtn');
+const songChoice=document.getElementById('songChoice');
+const musicStatus=document.getElementById('musicStatus');
+
+function changeSong(){
+music.pause();
+music.src=songChoice.value;
+music.load();
+musicBtn.textContent='▶ Play';
+musicStatus.textContent='Selected: '+
+songChoice.options[songChoice.selectedIndex].text;
+}
+
+async function toggleMusic(){
+if(music.paused){
+music.src=songChoice.value;
+
+try{
+await music.play();
+musicBtn.textContent='Ⅱ Pause';
+musicStatus.textContent='Now playing: '+
+songChoice.options[songChoice.selectedIndex].text;
+}catch(e){
+musicBtn.textContent='▶ Play';
+musicStatus.textContent='Song file not found. Check your songs folder.';
+}
+}else{
+music.pause();
+musicBtn.textContent='▶ Play';
+musicStatus.textContent='Paused';
+}
+}
+
+music.addEventListener('ended',()=>{
+musicBtn.textContent='▶ Play';
+musicStatus.textContent='Song ended';
+});
+
+music.addEventListener('error',()=>{
+musicBtn.textContent='▶ Play';
+musicStatus.textContent='MP3 not found. Check the file name.';
+});
+</script>    
+
+</body>
+</html>
